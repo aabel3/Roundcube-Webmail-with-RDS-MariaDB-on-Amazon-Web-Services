@@ -1,0 +1,35 @@
+# Example Apache HTTPS virtual host for Roundcube (HTTPS only).
+# Copy to /etc/httpd/conf.d/ and replace the <placeholders>.
+# Requires mod_ssl and PHP-FPM (php-fpm listening on its default socket).
+
+<VirtualHost *:443>
+    # Setting ServerName avoids "AH01909: server certificate does NOT include
+    # an ID which matches the server name" warnings in ssl_error_log.
+    ServerName email.<userid>.<domain>
+    DocumentRoot /var/www/html
+
+    SSLEngine on
+    SSLCertificateFile    /etc/pki/tls/certs/<certificate>.crt
+    SSLCertificateKeyFile /etc/pki/tls/private/<certificate>.key
+
+    # Hand every .php file to PHP-FPM
+    <FilesMatch \.php$>
+        SetHandler "proxy:unix:/run/php-fpm/www.sock|fcgi://localhost"
+    </FilesMatch>
+
+    # Roundcube lives in /var/www/roundcube; expose it under /roundcube
+    Alias /roundcube /var/www/roundcube
+    <Directory /var/www/roundcube>
+        Options -Indexes
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    # Never serve Roundcube's private directories
+    <DirectoryMatch "^/var/www/roundcube/(config|temp|logs|bin|SQL)">
+        Require all denied
+    </DirectoryMatch>
+</VirtualHost>
+
+# There is intentionally no <VirtualHost *:80>. Port 80 is also closed in the
+# EC2 security group, so plain HTTP just times out.
