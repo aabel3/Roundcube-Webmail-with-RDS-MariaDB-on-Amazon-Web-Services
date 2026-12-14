@@ -2,7 +2,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-AWS-orange) ![Compute](https://img.shields.io/badge/Compute-EC2%20%2B%20Apache%20%2B%20PHP--FPM-blue) ![Database](https://img.shields.io/badge/Database-RDS%20MariaDB-green)
 
-Install the Roundcube webmail client on an Amazon Web Services (AWS) EC2 instance, served over HTTPS only, with its data stored in an Amazon RDS MariaDB database instead of on the web server.
+Install the Roundcube webmail client on an **Amazon Web Services (AWS)** EC2 instance, served over HTTPS only, with its data stored in an Amazon RDS MariaDB database instead of on the web server.
 
 **Last updated:** December 14, 2026
 
